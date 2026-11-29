@@ -1,0 +1,106 @@
+{
+  "analysis": "Income and longevity convergence across economies",
+  "source": "World Bank World Development Indicators (WDI), API; data retrieved at runtime",
+  "indicators": {
+    "gdp_ppp": {
+      "code": "NY.GDP.PCAP.PP.KD",
+      "unit": "constant 2021 international dollars per person",
+      "analysis_scale": "natural logarithm"
+    },
+    "life_expectancy": {
+      "code": "SP.DYN.LE00.IN",
+      "unit": "years",
+      "analysis_scale": "levels"
+    }
+  },
+  "window_selection": {
+    "download_years": [
+      1960,
+      2025
+    ],
+    "analysis_years": [
+      1990,
+      2024
+    ],
+    "selection_rule": "Longest uninterrupted window since 1990 with >=60% of economies observed in both series each year, and at least 70 paired economies; minimum 10 years.",
+    "paired_coverage_floor_economies": 120,
+    "eligible_economies_with_any_pair": 199
+  },
+  "sample": {
+    "source_rows_after_aggregate_exclusion": 14322,
+    "economies_in_source": 217,
+    "window_country_year_pairs": 6792,
+    "endpoint_pair_economies": 183,
+    "strict_balanced_economies": 183,
+    "annual_paired_coverage_min": 185,
+    "annual_paired_coverage_median": 195.0,
+    "annual_paired_coverage_max": 199
+  },
+  "panel_convergence": [
+    {
+      "metric": "gdp_ppp",
+      "estimate": -0.002285033848707618,
+      "std_error": 0.0009559865944520664,
+      "p_value_normal_approx": 0.016837536225368543,
+      "observations": 6593,
+      "countries": 199,
+      "r_squared": 0.10513718142512152,
+      "interpretation": "negative estimate is consistent with conditional-on-year-effects beta convergence; not a causal effect"
+    },
+    {
+      "metric": "life_expectancy",
+      "estimate": -0.020833694174158972,
+      "std_error": 0.005334877001014853,
+      "p_value_normal_approx": 9.41524142423329e-05,
+      "observations": 6593,
+      "countries": 199,
+      "r_squared": 0.06501998135941389,
+      "interpretation": "negative estimate is consistent with conditional-on-year-effects beta convergence; not a causal effect"
+    }
+  ],
+  "endpoint_convergence": [
+    {
+      "metric": "gdp_ppp",
+      "start_year": 1990,
+      "end_year": 2024,
+      "years": 34,
+      "estimate": -0.0039491589179076764,
+      "std_error_hc3": 0.0010900108235662137,
+      "p_value_normal_approx": 0.000291154469688208,
+      "countries": 183,
+      "mean_annual_change": 0.017198043292247455,
+      "median_annual_change": 0.014991960868894871,
+      "r_squared": 0.08568563815903629
+    },
+    {
+      "metric": "life_expectancy",
+      "start_year": 1990,
+      "end_year": 2024,
+      "years": 34,
+      "estimate": -0.010437845078148631,
+      "std_error_hc3": 0.0009068352370755017,
+      "p_value_normal_approx": 1.17221058195313e-30,
+      "countries": 183,
+      "mean_annual_change": 0.2604292596686815,
+      "median_annual_change": 0.23120588235294087,
+      "r_squared": 0.49945969312292515
+    }
+  ],
+  "average_annual_change": {
+    "gdp_ppp_mean_log_change_per_year": 0.017198043292247455,
+    "life_expectancy_mean_years_per_year": 0.2604292596686815
+  },
+  "classification_and_geography": "Only three-letter economy codes with a non-NA WDI region are retained; WDI aggregate regions are excluded. Baseline terciles are formed from the observed sample and fixed over each comparison window, not World Bank income classifications. No historical boundary/code harmonization is imposed; country splits, mergers and code changes can interrupt continuity.",
+  "methods": {
+    "panel_model": "Annual first difference of log GDP per capita PPP, or life expectancy level, regressed on its one-year lag plus year fixed effects; standard errors clustered by economy. Only adjacent-year pairs are used.",
+    "endpoint_model": "Annualized endpoint change regressed on starting level; GDP per capita is in logs. HC3 standard errors.",
+    "sigma": "Cross-sectional standard deviation and p90-p10 range by year, both for available paired economies and the strict balanced cohort.",
+    "inference": "Two-sided normal approximation for reported robust p-values; descriptive/convergence association only, not causal."
+  },
+  "sensitivity_scenarios": [
+    "latest_15_years",
+    "latest_20_years",
+    "selected"
+  ],
+  "license_attribution": "World Bank, World Development Indicators (WDI), https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators, CC BY 4.0. This project selects two WDI indicators, excludes aggregate economies, reshapes API records to a country-year panel, calculates derived descriptive statistics/regressions, and visualizes aggregated outputs."
+}

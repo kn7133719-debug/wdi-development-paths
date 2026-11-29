@@ -1,0 +1,28 @@
+{
+  "source": "World Bank World Development Indicators API",
+  "retrieved_at_utc": "2026-11-29T17:06:08.143936+00:00",
+  "window_requested": [
+    1960,
+    2025
+  ],
+  "files": {
+    "countries.json": {
+      "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "records": 296,
+      "bytes": 113902,
+      "sha256": "64470d77eb587680441a2cfcc27681813935ed09c19611a0f2232b7a07a32775"
+    },
+    "gdp_ppp.json": {
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=20000&date=1960%3A2025",
+      "records": 17556,
+      "bytes": 4275356,
+      "sha256": "248dae962d73e1c197001fbd15e60aa42fbe2c3eb59e490ce30426fdc773d10f"
+    },
+    "life_expectancy.json": {
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?format=json&per_page=20000&date=1960%3A2025",
+      "records": 17556,
+      "bytes": 4007036,
+      "sha256": "4fd5b8119cdb6fd4b81df16204d9298da6aa50456cfe791b79a8cb53d000e91c"
+    }
+  }
+}

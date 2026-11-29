@@ -1,0 +1,15 @@
+# Downloaded source extracts; regenerate with the documented API downloader
+raw/*
+!raw/.gitkeep
+# Python environments and generated/cache files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+# Local editor/system artifacts
+.DS_Store
+.idea/
+.vscode/
