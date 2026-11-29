@@ -60,7 +60,8 @@
 Требуются Python 3.10+ и доступ в интернет для загрузки источника.
 
 ```bash
-cd /home/ubuntu/analytics-projects/01-wdi-development-paths
+git clone https://github.com/kn7133719-debug/wdi-development-paths.git
+cd wdi-development-paths
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
